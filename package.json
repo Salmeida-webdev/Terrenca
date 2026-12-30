@@ -1,0 +1,11 @@
+{
+  "name": "terrenca",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "dev": "node scripts/build.mjs && node scripts/dev.mjs",
+    "build:netlify": "node scripts/netlify-build.mjs"
+  }
+}

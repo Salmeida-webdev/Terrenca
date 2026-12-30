@@ -1,0 +1,11 @@
+import {existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+if(!existsSync('assets'))execFileSync('tar',['-xzf','assets.tar.gz']);
+import {readFileSync,readdirSync,mkdirSync,writeFileSync,rmSync,copyFileSync} from 'node:fs';
+rmSync('dist',{recursive:true,force:true});
+mkdirSync('dist/server',{recursive:true});
+const assets={};
+for(const name of readdirSync('assets')) assets['/assets/'+name]={type:name.endsWith('.png')?'image/png':name.endsWith('.woff')?'font/woff':name.endsWith('.avif')?'image/avif':'image/webp',base64:readFileSync('assets/'+name).toString('base64')};
+for(const [name,type] of [['index.html','text/html; charset=utf-8'],['app.js','text/javascript; charset=utf-8'],['style.css','text/css; charset=utf-8'],['sw.js','text/javascript; charset=utf-8'],['manifest.webmanifest','application/manifest+json']]) assets['/'+name]={type,base64:readFileSync('src/'+name).toString('base64')};
+for(const [alias,source] of [['/style-v7.css','/style.css'],['/app-v7.js','/app.js'],['/sw-v7.js','/sw.js']]) assets[alias]=assets[source];
+writeFileSync('dist/server/index.js','const ASSETS = '+JSON.stringify(assets)+';\n'+readFileSync('src/worker.js','utf8'));

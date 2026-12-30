@@ -1,0 +1,16 @@
+name = "terrenca-api"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+PUBLIC_ORIGIN = "https://terrenca.netlify.app"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "terrenca-production"
+database_id = "a4851b22-8a3a-4b0f-8611-bdd2158b5890"
+migrations_dir = "drizzle"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "terrenca-files"

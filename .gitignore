@@ -1,0 +1,11 @@
+dist/
+node_modules/
+.wrangler/
+*.tar.gz
+
+public/
+assets.tar.gz
+.netlify/
+.env*
+!assets.tar.gz
+/assets/
