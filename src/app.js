@@ -27,7 +27,7 @@ function closeModal(){
 function modal(title,html){overlay.innerHTML='<div class="modalshade" data-act="shade"><section class="modal" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="modalhead"><h2>'+esc(title)+'</h2>'+btn('','close','','iconbtn','close')+'</div>'+html+'</section></div>';setTimeout(()=>overlay.querySelector('input,select,button')?.focus(),30)}
 function footer(){return '<footer class="foot"><div class="shell"><span>© '+new Date().getFullYear()+' Terrença'+(state.session?.mode==='real'?'':' · DEMO')+'</span><span>Desenvolvido por LMX Soluções Digitais/Segundo Almeida</span>'+btn('Instalar aplicativo','install','','plain')+'</div></footer>'}
 function header(){
- return '<header class="top"><div class="shell nav"><a href="/" data-act="home" aria-label="Terrença, início">'+brand()+'</a><nav class="navlinks" aria-label="Portal">'+btn('Imóveis','catalog','','plain')+btn('Mapa','map','','plain')+btn('Favoritos','favorites','','plain')+btn('Anunciar imóvel','capture','','plain')+'</nav><div class="nav-access">'+btn(state.session?.role==='visitante'?'Entrar na imobiliária':'Meu painel',state.session?.role==='visitante'?'login':'module','overview','access-link')+'</div>'+btn('Menu','nav','','iconbtn mobile','menu')+'</div></header>'
+ return '<header class="top"><div class="shell nav"><a href="/" data-act="home" aria-label="Terrença, início">'+brand()+'</a><nav class="navlinks" aria-label="Portal">'+btn('Imóveis','catalog','','plain')+btn('Mapa','map','','plain')+btn('Favoritos','favorites','','plain')+btn('Anunciar imóvel','capture','','plain')+'</nav><div class="nav-access">'+btn(state.session?.role==='visitante'?'Entrar na imobiliária':'Meu painel',state.session?.role==='visitante'?'login':'module','overview','access-link')+'</div>'+'<button type="button" class="iconbtn mobile" data-act="nav" aria-label="Abrir menu de navegação">'+ico('menu')+'</button>'+'</div></header>'
 }
 function pill(s){const c=/Disponível|Aceita|Realizada|Ativo|Paga|Recebida/.test(s)?'green':/Pendente|Negociação|Reservad|Análise|Novo/.test(s)?'amber':/Cancel|Recus|Perdid|Inativo/.test(s)?'red':'blue';return '<span class="pill '+c+'">'+esc(s||'Ativo')+'</span>'}
 function propertyCard(p){
@@ -578,7 +578,7 @@ function route(){
  if(state.view==='app'&&!state.module){state.module='overview';state.modulePage=1}
 }
 async function init(){
- try{await refresh();state.modulePage=1;route();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw-v7.js?rev=9').catch(()=>{})}
+ try{await refresh();state.modulePage=1;route();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw-v7.js?rev=10').catch(()=>{})}
  catch(err){if(!navigator.onLine&&localStorage.getItem('terrenca-field-context')){offlineScreen();return}app.innerHTML='<main class="shell section"><div class="empty"><h2>Não foi possível abrir o ambiente</h2><p>'+esc(err.message)+'</p><a class="btn" href="/">Tentar novamente</a></div></main>'}
 }
 init();

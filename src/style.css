@@ -289,3 +289,15 @@ body{background:var(--canvas);min-height:100vh}
 .goal-track{height:8px;width:100%;background:#e4d9f1;border-radius:8px;overflow:hidden}
 .goal-track i{display:block;height:100%;background:linear-gradient(90deg,#5635b5,#a27cdd);border-radius:8px}
 .image-unavailable{display:grid;place-items:center;min-height:48px;padding:6px;background:#e6deef;color:#594a70;font-size:12px;text-align:center;border-radius:7px}
+
+/* Navegação e ferramentas permanecem no fluxo em telas estreitas. */
+.nav > .iconbtn.mobile,.toolbar .iconbtn{position:static;flex-shrink:0}
+@media(max-width:760px){
+ .nav{gap:7px}
+ .nav > .iconbtn.mobile{display:inline-grid;width:38px;height:38px;flex:0 0 38px;margin:0}
+ .nav .brand{flex:0 1 auto;min-width:0}
+ .nav .brand img{width:clamp(78px,25vw,115px)}
+ .nav-access{min-width:0}
+ .access-link{font-size:clamp(11px,3.3vw,15px);padding:9px 8px}
+ .toolbar .actions{min-width:0;gap:6px}
+}
