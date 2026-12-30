@@ -9,7 +9,7 @@ const sri='sha256-'+createHash('sha256').update(readFileSync('src/app.js')).dige
 let html=readFileSync('src/index.html','utf8').replace('<script src="/app-v7.js?rev=10" defer>','<script src="/app-v7.js?rev=10" integrity="'+sri+'" crossorigin="anonymous" defer>');
 writeFileSync('public/index.html',html);
 writeFileSync('public/_headers',`/*
-  Content-Security-Policy: default-src 'self'; script-src '${sri}' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src '${sri}' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-ancestors 'self' https://app.netlify.com; base-uri 'self'; form-action 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: same-origin
   Permissions-Policy: camera=(), geolocation=(), microphone=(self)
